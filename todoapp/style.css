@@ -1,0 +1,32 @@
+body {
+  background-color: #5d0851;
+}
+
+.btn-custom-add {
+  background-color: #c973ccfd;
+  border-color: #990069;
+  color: #fff;
+  font-size: 1.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 0.5rem;
+}
+
+.btn-custom-add:hover {
+  color: #ffffff;
+  background-color: #f808d0;
+}
+.card {
+  background-color: #e4a7dc;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.text-decoration-line-through {
+  color: #999;
+}
+
+.card-title.text-decoration-line-through {
+  color: gray;
+}

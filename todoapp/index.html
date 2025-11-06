@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ToDoApp</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="modal fade" id="taskModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="modalTaskForm" data-mode="add" data-edit-id="">
+            <div class="modal-header">
+              <h5 class="modal-title">Yeni Görev</h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="modalTaskTitle" class="form-label">Başlık</label>
+                <input
+                  type="text"
+                  id="modalTaskTitle"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="modalTaskDesc" class="form-label">Açıklama</label>
+                <textarea
+                  id="modalTaskDesc"
+                  class="form-control"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Kapat
+              </button>
+              <button type="submit" class="btn btn-success">Kaydet</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center p-3">
+      <button
+        class="btn btn-custom-add"
+        data-bs-toggle="modal"
+        data-bs-target="#taskModal"
+        id="addNewTaskBtn"
+      >
+        + Yeni
+      </button>
+    </div>
+    <div class="container my-4">
+      <div id="taskList" class="row g-3"></div>
+    </div>
+
+    <template id="taskTemplate">
+      <div class="col-md-4 col-sm-6 task-card">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"></h5>
+            <p class="card-text text-muted"></p>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Tamamlandı</label>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-warning me-2 edit-btn"
+                >
+                  Düzenle
+                </button>
+                <button type="button" class="btn btn-sm btn-danger delete-btn">
+                  Sil
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="tasks.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
